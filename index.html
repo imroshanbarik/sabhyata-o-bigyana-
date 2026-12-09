@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ସଭ୍ୟତା ଓ ବିଜ୍ଞାନ - ଅନ୍‌ଲାଇନ୍ ପରୀକ୍ଷା</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Odia:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div>
+        <span class="badge">ଶ୍ରେଣୀ - ଦଶମ (MIL Odia - ଗଦ୍ୟ)</span>
+        <h1>ପ୍ରବନ୍ଧ: ସଭ୍ୟତା ଓ ବିଜ୍ଞାନ</h1>
+        <p class="subtitle">ପ୍ରାବନ୍ଧିକ: ବଂଶୀଧର ସାମନ୍ତରାୟ — ୩୭ଟି ବହୁ ବିକଳ୍ପ ପ୍ରଶ୍ନ (MCQ)</p>
+      </div>
+      <div class="teacher-box">
+        <span class="teacher-label">ପ୍ରସ୍ତୁତକର୍ତ୍ତା / ଶିକ୍ଷକ</span>
+        <strong>Roshan Barik (ରୋଶନ ବାରିକ)</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="start-screen" class="card">
+      <h2>ପରୀକ୍ଷାର୍ଥୀଙ୍କ ବିବରଣୀ (Student Details)</h2>
+      <p class="info-text">ପରୀକ୍ଷା ଆରମ୍ଭ କରିବା ପୂର୍ବରୁ ନିମ୍ନଲିଖିତ ତଥ୍ୟ ପୂରଣ କରନ୍ତୁ।</p>
+
+      <div class="exam-meta">
+        <div class="meta-item">
+          <span>ମୋଟ ପ୍ରଶ୍ନ</span>
+          <strong>୩୭ଟି</strong>
+        </div>
+        <div class="meta-item">
+          <span>ମୋଟ ନମ୍ବର</span>
+          <strong>୩୭</strong>
+        </div>
+        <div class="meta-item">
+          <span>ସମୟ ସୀମା</span>
+          <strong>୬୦ ମିନିଟ୍</strong>
+        </div>
+      </div>
+
+      <form id="student-form" class="form-grid">
+        <div class="form-group">
+          <label for="school-name">ବିଦ୍ୟାଳୟର ନାମ (School Name) *</label>
+          <input type="text" id="school-name" placeholder="ଉଦାହରଣ: ଶିବତଲା ପଞ୍ଚାୟତ ସରକାରୀ ଉଚ୍ଚ ବିଦ୍ୟାଳୟ" required />
+        </div>
+        <div class="form-group">
+          <label for="student-name">ଛାତ୍ର/ଛାତ୍ରୀଙ୍କ ନାମ (Student Name) *</label>
+          <input type="text" id="student-name" placeholder="ଆପଣଙ୍କ ସମ୍ପୂର୍ଣ୍ଣ ନାମ ଲେଖନ୍ତୁ" required />
+        </div>
+        <div class="form-group">
+          <label for="roll-no">ରୋଲ୍ ନମ୍ବର (Roll No.) *</label>
+          <input type="text" id="roll-no" placeholder="ଉଦାହରଣ: 15" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">ପରୀକ୍ଷା ଆରମ୍ଭ କରନ୍ତୁ (Start Exam)</button>
+      </form>
+    </section>
+
+    <section id="exam-screen" class="hidden">
+      <div class="sticky-bar">
+        <div class="student-mini">
+          <strong id="display-student"></strong>
+          <span id="display-school-roll"></span>
+        </div>
+        <div class="timer-box" id="timer-box">
+          ⏱ ସମୟ: <span id="timer">60:00</span>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span id="progress-text">ପ୍ରଶ୍ନ ୧ / ୩୭</span>
+          <span id="answered-count">ଉତ୍ତର ଦିଆଯାଇଛି: ୦ / ୩୭</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <details class="palette-box">
+        <summary>ପ୍ରଶ୍ନ ତାଲିକା ଦେଖନ୍ତୁ (Question Navigator)</summary>
+        <div id="question-palette" class="palette-grid"></div>
+      </details>
+
+      <div class="card question-card">
+        <div class="q-header">
+          <span class="q-number" id="q-number">ପ୍ରଶ୍ନ ୧</span>
+          <button type="button" id="clear-btn" class="btn-link">ଉତ୍ତର ହଟାନ୍ତୁ</button>
+        </div>
+        <h3 id="q-text" class="q-text"></h3>
+        <div id="options-container" class="options-list"></div>
+      </div>
+
+      <div class="nav-buttons">
+        <button type="button" id="prev-btn" class="btn btn-secondary">⬅ ପୂର୍ବବର୍ତ୍ତୀ</button>
+        <button type="button" id="next-btn" class="btn btn-secondary">ପରବର୍ତ୍ତୀ ➡</button>
+        <button type="button" id="submit-exam-btn" class="btn btn-success">ପରୀକ୍ଷା ଦାଖଲ କରନ୍ତୁ (Submit)</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="hidden">
+      <div class="card result-card">
+        <div class="result-header">
+          <h2>ପରୀକ୍ଷା ଫଳାଫଳ (Scorecard)</h2>
+          <p class="teacher-credit">ଶିକ୍ଷକ: <strong>Roshan Barik (ରୋଶନ ବାରିକ)</strong></p>
+        </div>
+
+        <div class="student-summary" id="result-student-info"></div>
+
+        <div class="score-grid">
+          <div class="score-box total">
+            <span>ମୋଟ ନମ୍ବର</span>
+            <strong id="score-value">୦ / ୩୭</strong>
+          </div>
+          <div class="score-box correct">
+            <span>ଠିକ୍ ଉତ୍ତର</span>
+            <strong id="correct-count">୦</strong>
+          </div>
+          <div class="score-box wrong">
+            <span>ଭୁଲ୍ ଉତ୍ତର</span>
+            <strong id="wrong-count">୦</strong>
+          </div>
+          <div class="score-box unattempted">
+            <span>ଉତ୍ତର ଦିଆଯାଇନାହିଁ</span>
+            <strong id="unattempted-count">୦</strong>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" onclick="window.print()" class="btn btn-secondary">🖨 ପ୍ରିଣ୍ଟ / PDF ସେଭ୍ କରନ୍ତୁ</button>
+          <button type="button" id="retry-btn" class="btn btn-primary">🔄 ପୁନର୍ବାର ପରୀକ୍ଷା ଦିଅନ୍ତୁ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>ସମସ୍ତ ପ୍ରଶ୍ନର ଉତ୍ତର ସମୀକ୍ଷା (Answer Review)</h3>
+        <div id="review-container" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>ପ୍ରସ୍ତୁତକର୍ତ୍ତା: <strong>Roshan Barik (ରୋଶନ ବାରିକ)</strong> | ସଭ୍ୟତା ଓ ବିଜ୍ଞାନ MCQ ଅଭ୍ୟାସ ସେଟ୍</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script>
+    let currentIndex = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+    let timerInterval = null;
+    let timeLeft = 60 * 60;
+    let studentInfo = {};
+
+    const startScreen = document.getElementById("start-screen");
+    const examScreen = document.getElementById("exam-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const studentForm = document.getElementById("student-form");
+    const qNumberEl = document.getElementById("q-number");
+    const qTextEl = document.getElementById("q-text");
+    const optionsContainer = document.getElementById("options-container");
+    const progressText = document.getElementById("progress-text");
+    const answeredCountEl = document.getElementById("answered-count");
+    const progressFill = document.getElementById("progress-fill");
+    const paletteEl = document.getElementById("question-palette");
+    const timerEl = document.getElementById("timer");
+    const timerBox = document.getElementById("timer-box");
+
+    const toOdiaDigits = (num) =>
+      String(num).replace(/\d/g, (d) => "୦୧୨୩୪୫୬୭୮୯"[d]);
+
+    studentForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      studentInfo = {
+        school: document.getElementById("school-name").value.trim(),
+        name: document.getElementById("student-name").value.trim(),
+        roll: document.getElementById("roll-no").value.trim(),
+      };
+
+      document.getElementById("display-student").textContent = studentInfo.name;
+      document.getElementById("display-school-roll").textContent =
+        `${studentInfo.school} | ରୋଲ୍ ନଂ: ${studentInfo.roll}`;
+
+      startScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+
+      buildPalette();
+      renderQuestion();
+      startTimer();
+    });
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 300) {
+          timerBox.classList.add("timer-warning");
+        }
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert("ସମୟ ସମାପ୍ତ ହୋଇଯାଇଛି! ଆପଣଙ୍କ ପରୀକ୍ଷା ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଦାଖଲ ହେଉଛି।");
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      timerEl.textContent = toOdiaDigits(formatted);
+    }
+
+    function buildPalette() {
+      paletteEl.innerHTML = "";
+      quizData.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-btn";
+        btn.textContent = toOdiaDigits(idx + 1);
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+        paletteEl.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      const btns = paletteEl.querySelectorAll(".palette-btn");
+      btns.forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === currentIndex);
+        btn.classList.toggle("answered", userAnswers[idx] !== null);
+      });
+    }
+
+    function renderQuestion() {
+      const q = quizData[currentIndex];
+      qNumberEl.textContent = `ପ୍ରଶ୍ନ ${toOdiaDigits(q.id)}`;
+      qTextEl.textContent = q.question;
+
+      optionsContainer.innerHTML = "";
+      Object.entries(q.options).forEach(([key, text]) => {
+        const label = document.createElement("label");
+        label.className = "option-item";
+        if (userAnswers[currentIndex] === key) {
+          label.classList.add("selected");
+        }
+
+        label.innerHTML = `
+          <input type="radio" name="option" value="${key}" ${userAnswers[currentIndex] === key ? "checked" : ""} />
+          <span class="opt-badge">${key}</span>
+          <span class="opt-text">${text}</span>
+        `;
+
+        label.addEventListener("click", () => {
+          userAnswers[currentIndex] = key;
+          renderQuestion();
+        });
+
+        optionsContainer.appendChild(label);
+      });
+
+      const answeredCount = userAnswers.filter((a) => a !== null).length;
+      progressText.textContent = `ପ୍ରଶ୍ନ ${toOdiaDigits(currentIndex + 1)} / ${toOdiaDigits(quizData.length)}`;
+      answeredCountEl.textContent = `ଉତ୍ତର ଦିଆଯାଇଛି: ${toOdiaDigits(answeredCount)} / ${toOdiaDigits(quizData.length)}`;
+      progressFill.style.width = `${((currentIndex + 1) / quizData.length) * 100}%`;
+
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled = currentIndex === quizData.length - 1;
+
+      updatePalette();
+    }
+
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      userAnswers[currentIndex] = null;
+      renderQuestion();
+    });
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      if (currentIndex < quizData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("submit-exam-btn").addEventListener("click", () => {
+      const unanswered = userAnswers.filter((a) => a === null).length;
+      const msg = unanswered > 0
+        ? `ଆପଣ ଏପର୍ଯ୍ୟନ୍ତ ${toOdiaDigits(unanswered)}ଟି ପ୍ରଶ୍ନର ଉତ୍ତର ଦେଇନାହାନ୍ତି। ତଥାପି ପରୀକ୍ଷା ଦାଖଲ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?`
+        : "ଆପଣ ସମସ୍ତ ପ୍ରଶ୍ନର ଉତ୍ତର ଦେଇଛନ୍ତି। ପରୀକ୍ଷା ଦାଖଲ କରିବେ କି?";
+      if (confirm(msg)) {
+        finishExam();
+      }
+    });
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      examScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      quizData.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === null) unattempted++;
+        else if (ans === q.answer) correct++;
+        else wrong++;
+      });
+
+      const pct = ((correct / quizData.length) * 100).toFixed(1);
+
+      document.getElementById("result-student-info").innerHTML = `
+        <p><strong>ବିଦ୍ୟାଳୟ:</strong> ${studentInfo.school}</p>
+        <p><strong>ଛାତ୍ର/ଛାତ୍ରୀଙ୍କ ନାମ:</strong> ${studentInfo.name} &nbsp;|&nbsp; <strong>ରୋଲ୍ ନଂ:</strong> ${studentInfo.roll}</p>
+        <p><strong>ଅଧ୍ୟାୟ:</strong> ସଭ୍ୟତା ଓ ବିଜ୍ଞାନ &nbsp;|&nbsp; <strong>ଶତକଡ଼ା ହାର:</strong> ${toOdiaDigits(pct)}%</p>
+      `;
+
+      document.getElementById("score-value").textContent = `${toOdiaDigits(correct)} / ${toOdiaDigits(quizData.length)}`;
+      document.getElementById("correct-count").textContent = toOdiaDigits(correct);
+      document.getElementById("wrong-count").textContent = toOdiaDigits(wrong);
+      document.getElementById("unattempted-count").textContent = toOdiaDigits(unattempted);
+
+      const reviewContainer = document.getElementById("review-container");
+      reviewContainer.innerHTML = "";
+
+      quizData.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.answer;
+        const statusClass = userAns === null ? "rev-skip" : isCorrect ? "rev-correct" : "rev-wrong";
+        const statusLabel = userAns === null ? "ଉତ୍ତର ଦିଆଯାଇନାହିଁ" : isCorrect ? "✔ ଠିକ୍" : "✘ ଭୁଲ୍";
+
+        const div = document.createElement("div");
+        div.className = `review-item ${statusClass}`;
+        div.innerHTML = `
+          <div class="rev-top">
+            <strong>${toOdiaDigits(q.id)}. ${q.question}</strong>
+            <span class="rev-badge">${statusLabel}</span>
+          </div>
+          <p class="rev-ans">
+            ଆପଣଙ୍କ ଉତ୍ତର: <strong>${userAns ? `(${userAns}) ${q.options[userAns]}` : "କିଛି ନୁହେଁ"}</strong><br/>
+            ସଠିକ୍ ଉତ୍ତର: <strong class="right-text">(${q.answer}) ${q.options[q.answer]}</strong>
+          </p>
+        `;
+        reviewContainer.appendChild(div);
+      });
+    }
+
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      currentIndex = 0;
+      userAnswers = new Array(quizData.length).fill(null);
+      timeLeft = 60 * 60;
+      timerBox.classList.remove("timer-warning");
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
